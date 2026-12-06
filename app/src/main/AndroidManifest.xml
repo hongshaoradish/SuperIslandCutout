@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        第一步：最小可加载模块。
+        第三步：加入设置界面 SettingsActivity，桌面上会出现图标，用来调参数。
+    -->
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <!-- 告诉 LSPosed：这是一个 Xposed 模块 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+
+        <!-- 模块列表里显示的说明文字 -->
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+
+        <!-- 要求的 Xposed API 版本（LSPosed 是 93+） -->
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+
+        <!--
+            静态声明作用域：只声明 com.android.systemui。
+            仍然需要在 LSPosed 管理器里勾选作用域才会真正生效，这里的作用是「默认建议值」。
+        -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+        <!--
+            让 LSPosed 把本应用的 SharedPreferences 做成其它 UID 可读，
+            这样 Hook 端（跑在 SystemUI 进程里）能用 XSharedPreferences 读到设置界面写入的参数。
+        -->
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
+
+        <!--
+            第三步：设置界面。
+            targetSdk 35 要求显式声明 exported；这里需要 true 才能从桌面启动。
+        -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

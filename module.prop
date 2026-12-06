@@ -1,0 +1,10 @@
+# 注意：这是 Magisk/KernelSU 风格的模块描述文件，LSPosed 作为纯 APK 模块时
+# 并不读取本文件（LSPosed 读的是 AndroidManifest 里的 xposed* meta-data）。
+# 保留它只是为了：将来若要把本模块打成 Magisk 风格的 zip（可选，非必需），可直接复用。
+# 本模块不需要 service.sh，也不需要 system/ 目录，不写任何分区。
+id=superislandcutout
+name=SuperIslandCutout
+version=v0.1.0-step1
+versionCode=1
+author=you
+description=HyperOS 超级岛刘海区域适配 + 人脸解锁展开动画（LSPosed 模块，作用域 com.android.systemui）

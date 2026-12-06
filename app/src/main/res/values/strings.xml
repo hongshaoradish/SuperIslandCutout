@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">超级岛刘海适配</string>
+    <string name="xposed_description">把 HyperOS 超级岛迁移到刘海下方/两侧，并为人脸解锁提供展开收缩动画。作用域：com.android.systemui。</string>
+
+    <!-- 设置界面 -->
+    <string name="settings_title">超级岛刘海适配</string>
+    <string name="settings_subtitle">参数保存在本应用内，由 Hook 端（SystemUI 进程）启动时读取。保存后需重启 SystemUI 才会生效。</string>
+    <string name="label_enabled">启用模块</string>
+    <string name="label_expand_height">展开高度</string>
+    <string name="label_side_extend">左右延伸宽度</string>
+    <string name="label_anim_duration">动画时长</string>
+    <string name="label_show_debug">显示刘海调试信息</string>
+    <string name="label_anchor_top_left">展开态贴到屏幕左上角（实验）</string>
+    <string name="anchor_hint">实验功能：开启后展开的超级岛会被移到屏幕左上角。实测可能导致折叠态小胶囊被一起平移、微信启动时出现先竖屏再横屏，默认关闭。</string>
+    <string name="label_preview">预览</string>
+    <string name="preview_hint">预览基于当前窗口读到的真实刘海计算；若显示虚线框，表示该窗口未拿到 displayCutout，仅为示意。</string>
+    <string name="action_save">保存</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="toast_saved">已保存。重启 SystemUI 后生效。</string>
+    <string name="toast_save_failed">保存失败，请查看 logcat</string>
+</resources>
