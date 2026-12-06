@@ -112,6 +112,20 @@
             android:text="@string/anchor_hint"
             android:textSize="12sp" />
 
+        <!-- 第四步扩展：弹窗通知也贴左上角 -->
+        <Switch
+            android:id="@+id/switch_heads_up"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_heads_up_top_left" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/heads_up_hint"
+            android:textSize="12sp" />
+
         <!-- 预览 -->
         <TextView
             android:layout_width="match_parent"

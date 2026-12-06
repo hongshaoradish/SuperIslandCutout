@@ -31,6 +31,9 @@ public final class Prefs {
     /** 第四步：把展开态超级岛贴到屏幕左上角（实验功能，默认关闭）。 */
     public static final String KEY_ANCHOR_TOP_LEFT = "anchor_top_left";
 
+    /** 第四步扩展：把弹窗通知（heads-up）也贴到屏幕左上角。 */
+    public static final String KEY_HEADS_UP_TOP_LEFT = "heads_up_top_left";
+
     // ---------------- 启用开关 ----------------
     public static final boolean DEFAULT_ENABLED = true;
 
@@ -60,6 +63,9 @@ public final class Prefs {
      */
     public static final boolean DEFAULT_ANCHOR_TOP_LEFT = false;
 
+    /** 弹窗通知贴左上角：默认开启（用户要求与超级岛一致）。 */
+    public static final boolean DEFAULT_HEADS_UP_TOP_LEFT = true;
+
     private Prefs() {
     }
 
@@ -76,7 +82,8 @@ public final class Prefs {
                 DEFAULT_SIDE_EXTEND_DP,
                 DEFAULT_ANIM_DURATION_MS,
                 DEFAULT_SHOW_DEBUG,
-                DEFAULT_ANCHOR_TOP_LEFT);
+                DEFAULT_ANCHOR_TOP_LEFT,
+                DEFAULT_HEADS_UP_TOP_LEFT);
     }
 
     /**
@@ -96,7 +103,8 @@ public final class Prefs {
                 clamp(safeInt(prefs, KEY_ANIM_DURATION_MS, DEFAULT_ANIM_DURATION_MS),
                         MIN_ANIM_DURATION_MS, MAX_ANIM_DURATION_MS),
                 safeBoolean(prefs, KEY_SHOW_DEBUG, DEFAULT_SHOW_DEBUG),
-                safeBoolean(prefs, KEY_ANCHOR_TOP_LEFT, DEFAULT_ANCHOR_TOP_LEFT));
+                safeBoolean(prefs, KEY_ANCHOR_TOP_LEFT, DEFAULT_ANCHOR_TOP_LEFT),
+                safeBoolean(prefs, KEY_HEADS_UP_TOP_LEFT, DEFAULT_HEADS_UP_TOP_LEFT));
     }
 
     /** 只由设置界面调用；Hook 端永远只读。 */
@@ -115,6 +123,7 @@ public final class Prefs {
                     clamp(values.animDurationMs, MIN_ANIM_DURATION_MS, MAX_ANIM_DURATION_MS));
             editor.putBoolean(KEY_SHOW_DEBUG, values.showDebug);
             editor.putBoolean(KEY_ANCHOR_TOP_LEFT, values.anchorTopLeft);
+            editor.putBoolean(KEY_HEADS_UP_TOP_LEFT, values.headsUpTopLeft);
             boolean ok = editor.commit();
             // commit 之后再放宽权限，否则新写出来的文件仍然是 0660
             makeReadableForHook(prefs);
@@ -190,15 +199,18 @@ public final class Prefs {
         public final int animDurationMs;
         public final boolean showDebug;
         public final boolean anchorTopLeft;
+        public final boolean headsUpTopLeft;
 
         public Values(boolean enabled, int expandHeightDp, int sideExtendDp,
-                      int animDurationMs, boolean showDebug, boolean anchorTopLeft) {
+                      int animDurationMs, boolean showDebug, boolean anchorTopLeft,
+                      boolean headsUpTopLeft) {
             this.enabled = enabled;
             this.expandHeightDp = clamp(expandHeightDp, MIN_EXPAND_HEIGHT_DP, MAX_EXPAND_HEIGHT_DP);
             this.sideExtendDp = clamp(sideExtendDp, MIN_SIDE_EXTEND_DP, MAX_SIDE_EXTEND_DP);
             this.animDurationMs = clamp(animDurationMs, MIN_ANIM_DURATION_MS, MAX_ANIM_DURATION_MS);
             this.showDebug = showDebug;
             this.anchorTopLeft = anchorTopLeft;
+            this.headsUpTopLeft = headsUpTopLeft;
         }
 
         @Override
@@ -208,7 +220,8 @@ public final class Prefs {
                     + " sideExtendDp=" + sideExtendDp
                     + " animDurationMs=" + animDurationMs
                     + " showDebug=" + showDebug
-                    + " anchorTopLeft=" + anchorTopLeft;
+                    + " anchorTopLeft=" + anchorTopLeft
+                    + " headsUpTopLeft=" + headsUpTopLeft;
         }
     }
 }

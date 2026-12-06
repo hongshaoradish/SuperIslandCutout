@@ -23,6 +23,7 @@ public class SettingsActivity extends Activity {
     private Switch switchEnabled;
     private Switch switchDebug;
     private Switch switchAnchor;
+    private Switch switchHeadsUp;
     private SeekBar seekExpandHeight;
     private SeekBar seekSideExtend;
     private SeekBar seekAnimDuration;
@@ -41,6 +42,7 @@ public class SettingsActivity extends Activity {
         switchEnabled = findViewById(R.id.switch_enabled);
         switchDebug = findViewById(R.id.switch_debug);
         switchAnchor = findViewById(R.id.switch_anchor);
+        switchHeadsUp = findViewById(R.id.switch_heads_up);
         seekExpandHeight = findViewById(R.id.seek_expand_height);
         seekSideExtend = findViewById(R.id.seek_side_extend);
         seekAnimDuration = findViewById(R.id.seek_anim_duration);
@@ -92,6 +94,7 @@ public class SettingsActivity extends Activity {
         switchEnabled.setChecked(values.enabled);
         switchDebug.setChecked(values.showDebug);
         switchAnchor.setChecked(values.anchorTopLeft);
+        switchHeadsUp.setChecked(values.headsUpTopLeft);
 
         seekExpandHeight.setProgress(values.expandHeightDp - Prefs.MIN_EXPAND_HEIGHT_DP);
         seekSideExtend.setProgress(values.sideExtendDp - Prefs.MIN_SIDE_EXTEND_DP);
@@ -116,7 +119,8 @@ public class SettingsActivity extends Activity {
                 seekSideExtend.getProgress() + Prefs.MIN_SIDE_EXTEND_DP,
                 seekAnimDuration.getProgress() + Prefs.MIN_ANIM_DURATION_MS,
                 switchDebug.isChecked(),
-                switchAnchor.isChecked());
+                switchAnchor.isChecked(),
+                switchHeadsUp.isChecked());
     }
 
     private void updatePreview() {

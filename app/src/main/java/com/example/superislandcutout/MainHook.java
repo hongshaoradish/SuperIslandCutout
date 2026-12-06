@@ -27,7 +27,7 @@ public class MainHook implements IXposedHookLoadPackage {
     public static final String TAG = "SuperIslandCutout";
 
     /** 版本标记，用来确认设备上跑的是不是最新打出来的 APK */
-    public static final String BUILD_TAG = "step4-v0.5.6";
+    public static final String BUILD_TAG = "step4-v0.6.1-winprobe";
 
     private static final String PKG_SYSTEMUI = "com.android.systemui";
 
@@ -84,6 +84,23 @@ public class MainHook implements IXposedHookLoadPackage {
             } else {
                 log("========== island shift skipped (step 4): anchorTopLeft="
                         + settings.anchorTopLeft + " ==========");
+            }
+
+            // 第四步扩展：弹窗通知（heads-up）也贴到屏幕左上角
+            boolean headsUpEnabled = settings.enabled && settings.headsUpTopLeft;
+            HeadsUpShift.configure(headsUpEnabled);
+            if (headsUpEnabled) {
+                boolean headsUpInstalled = HeadsUpShift.install(lpparam.classLoader);
+                log("========== heads-up shift " + (headsUpInstalled ? "installed" : "NOT installed")
+                        + " (step 4) ==========");
+            } else {
+                log("========== heads-up shift skipped (step 4): headsUpTopLeft="
+                        + settings.headsUpTopLeft + " ==========");
+            }
+
+            // 窗口参数探针：为「窗口级移动」收集超级岛窗口的真实 LayoutParams
+            if (settings.showDebug) {
+                WindowParamProbe.install(lpparam.classLoader);
             }
 
         } catch (Throwable t) {

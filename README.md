@@ -42,6 +42,7 @@ app/src/main/java/com/example/superislandcutout/
 | `anim_duration_ms` | 320 | 0–2000（步长 20） | 动画时长（第 5 步用） |
 | `show_debug` | true | — | 刘海探针 + 容器探针的总开关（关掉后不安装任何全量 Hook） |
 | `anchor_top_left` | **false** | — | 实验：展开态超级岛贴到屏幕左上角 |
+| `heads_up_top_left` | **true** | — | 弹窗通知（heads-up）贴到屏幕左上角 |
 
 > 修改任何参数后**必须重启 SystemUI** 才生效（模块在进程启动时读取一次）。
 
@@ -104,10 +105,12 @@ cutout source=onConfigurationChanged safeInsetLeft=0 safeInsetTop=0 safeInsetRig
 详见 [docs/进展与问题.md](docs/进展与问题.md)。摘要：
 
 1. **贴左上角（实验）有副作用**：位移作用在岛窗口根，可能导致折叠态小胶囊被一起平移（曾出现小胶囊消失），现已加看门狗，**未完成复测**。
-2. 早期看门狗用 `isShown()` 判断，展开动画期间误判导致「左右乱闪」；v0.5.6 已改为连续两次确认，**未完成复测**。
-3. 微信进入时「先竖屏再横屏」**与本模块无关**：旋转请求来自微信自身（`SCREEN_ORIENTATION_PORTRAIT`）。
-4. `xposedsharedprefs` 生成的文件是 0660，SystemUI 读不到，App 侧需自行 chmod 兜底。
-5. `miui.systemui.dynamicisland.*` 是 MIUI 运行时插件类，注入期 `findClass` 必然失败，只能运行时按类名判断。
+2. **超级岛位移会导致触控错位**：超级岛是独立窗口，`setTranslationX/Y` 只移动绘制，窗口的触控区域由 WindowManager 按窗口 frame 计算，不会跟着平移。**正确做法是窗口级移动（改 WindowManager.LayoutParams）**，已加入 `WindowParamProbe` 采集窗口参数，尚未实现。
+3. 早期看门狗用 `isShown()` 判断，展开动画期间误判导致「左右乱闪」；v0.5.6 已改为连续两次确认，**未完成复测**。
+4. **弹窗通知锚定**（`HeadsUpShift`）已实现但**未验证通过**：首次测试只出现 `heads-up-anchor reset (detached)`，说明 `isHeadsUp()`/父节点判定未命中，已加诊断日志待复测。
+5. 微信进入时「先竖屏再横屏」：**与 `HyperOS 完美横屏应用计划`（Hyper_MagicWindow）模块冲突**，关闭该模块后即恢复正常（用户确认）。
+6. `xposedsharedprefs` 生成的文件是 0660，SystemUI 读不到，App 侧需自行 chmod 兜底。
+7. `miui.systemui.dynamicisland.*` 是 MIUI 运行时插件类，注入期 `findClass` 必然失败，只能运行时按类名判断。
 
 ## 免责与安全
 
